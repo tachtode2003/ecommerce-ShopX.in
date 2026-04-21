@@ -10,22 +10,16 @@ function Login() {
 
   const handleLogin = async () => {
 
-    const { data, error } = await supabase
-      .from("users")
-      .select("*")
-      .eq("email", email)
-      .single();
+    // ✅ Save entered data
+    const userData = {
+      email,
+      password
+    };
 
-    if (error || !data) {
-      alert("User not found ❌");
-      return;
-    }
+    localStorage.setItem("user", JSON.stringify(userData));
 
-    localStorage.setItem("user", JSON.stringify(data));
-
-    if (data.role === "admin") navigate("/admin");
-    else if (data.role === "seller") navigate("/seller");
-    else navigate("/");
+    // ✅ Redirect to Home page
+    navigate("/");
   };
 
   return (
